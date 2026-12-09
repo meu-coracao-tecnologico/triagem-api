@@ -25,7 +25,7 @@ Três funções da Vercel em TypeScript que validam a entrada, chamam `classific
 | III. Cenários manuais | A API não é chamada na demonstração (`VITE_MODO_TESTE=false` no front) |
 | IV. Nada é guardado | Sem banco, sem arquivo, sem log do corpo; campos extras descartados |
 | V. Simples | Três rotas, zero dependência de produção |
-| VI. Teste antes | Casos CT01 a CT17 automatizados |
+| VI. Teste antes | Casos CT01 a CT18 automatizados |
 | VII. Contrato espelhado | Tipos iguais ao motor e ao `src/tipos.ts` do front |
 
 Resultado: sem violações.

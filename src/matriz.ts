@@ -185,6 +185,14 @@ function criteriosAmarelo(r: Respostas, pendentes: string[]): string[] {
   if (r.palpitacoes === 'sim') c.push('palpitações');
   if (r.desmaio === 'naosabe') c.push('não sabe se houve desmaio ou perda de consciência');
 
+  // Linha Verde da tabela 3.4: exige ausência dos demais sintomas. Sintoma
+  // isolado sem dor no peito fica amarelo (decisão da equipe, 09/12/2026).
+  if (r.dorNoPeito !== 'sim') {
+    if (r.faltaDeAr === 'sim') c.push('falta de ar sem dor no peito');
+    if (r.suorFrio === 'sim') c.push('suor frio sem dor no peito');
+    if (r.desmaio === 'sim') c.push('desmaio ou perda de consciência sem dor no peito');
+  }
+
   // Regra 6: informação insuficiente nunca resulta em verde.
   if (pendentes.length > 0) c.push(`respostas incompletas: ${pendentes.join(', ')}`);
   return c;

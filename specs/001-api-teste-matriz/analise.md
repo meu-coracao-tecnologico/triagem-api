@@ -6,12 +6,12 @@
 
 | ID | Categoria | Gravidade | Onde | Resumo | Ação |
 |---|---|---|---|---|---|
-| A1 | Ambiguidade da fonte | ALTA | spec CT18, `src/matriz.ts` | Verde exige ausência dos demais sintomas, mas sintoma isolado sem dor dá verde | Decisão da equipe (T007) |
+| A1 | Ambiguidade da fonte | RESOLVIDO | spec CT18, `src/matriz.ts` | Sintoma isolado sem dor dava verde, contra a linha Verde | Amarelo, decisão da equipe em 09/12 (T007) |
 | A2 | Cobertura | MÉDIA | `test/matriz.test.ts` | Testes existem, mas sem o ID do caso no nome, o que dificulta provar SC-001 | T006 |
 | A3 | Duplicação | BAIXA | `src/matriz.ts` e `triagem-motor` | Regras copiadas em dois repositórios | Aceito (plano B independente); conferência em T005 |
 | A4 | Dependência externa | BAIXA | T012 | CORS depende do front publicado | Ordem registrada em tasks |
 
-**A1. Sintoma isolado sem dor no peito (ALTA).** A linha Verde da tabela 3.4 exige "ausência dos demais sintomas considerados", mas o código atual devolve verde para falta de ar, suor frio ou desmaio "sim" sem dor no peito (CT18), porque essas respostas só aparecem no vermelho junto com dor atual. A tabela não diz qual nível usar nesse caso, e a seção 3.6 não trata o ponto. Não foi alterado aqui porque mudar exigiria decidir uma regra. Decisão a registrar na issue de leitura literal do `triagem-motor` (#2) e aplicar nos dois repositórios ao mesmo tempo (issue #3 do `triagem-api`).
+**A1. Sintoma isolado sem dor no peito (resolvido em 09/12/2026).** A linha Verde da tabela 3.4 exige "ausência dos demais sintomas considerados", mas o código devolvia verde para falta de ar, suor frio ou desmaio "sim" sem dor no peito. A equipe decidiu que esse caso fica amarelo. Aplicado no `triagem-motor` e no `triagem-api` no mesmo dia, com testes (CT18).
 
 ## Cobertura de requisitos
 

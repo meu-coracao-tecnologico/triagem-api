@@ -73,9 +73,13 @@ test('vermelho: dor por 15 min ou mais conta mesmo sem dor atual (tabela 3.4)', 
   assert.equal(classificar({ ...dorLeveAtual(), dorAtual: 'nao', tempoDor: '15oumais' }).nivel, 'vermelho');
 });
 
-test('verde: desmaio sem dor no peito não está na tabela 3.4', () => {
-  assert.equal(classificar({ ...semSintomas(), desmaio: 'sim' }).nivel, 'verde');
-});
+for (const campo of ['faltaDeAr', 'suorFrio', 'desmaio']) {
+  test(`CT18 amarelo: ${campo} sem dor no peito (linha Verde exige ausência dos demais sintomas)`, () => {
+    const r = classificar({ ...semSintomas(), [campo]: 'sim' });
+    assert.equal(r.nivel, 'amarelo');
+    assert.equal(r.criterios.length, 1);
+  });
+}
 
 test('amarelo: episódio de dor que já cessou', () => {
   const r = classificar({ ...dorLeveAtual(), dorAtual: 'nao', faltaDeAr: 'sim' });

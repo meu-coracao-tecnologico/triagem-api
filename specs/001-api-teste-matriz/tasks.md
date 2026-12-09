@@ -14,14 +14,14 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 ## Fase 2: Regras iguais às do motor (História 1)
 
 - [ ] T005 [P] [US1] Conferir `criteriosVermelho` e `criteriosAmarelo` com `src/matriz.js` do `triagem-motor` (#3)
-- [ ] T006 [P] [US1] Garantir um teste por caso CT01 a CT17 em `test/matriz.test.ts`, com o ID do caso no nome (#3)
-- [ ] T007 [US1] Aplicar a decisão sobre A1 de `analise.md` nos dois repositórios, quando a equipe decidir (#3)
+- [ ] T006 [P] [US1] Garantir um teste por caso CT01 a CT18 em `test/matriz.test.ts`, com o ID do caso no nome (#3)
+- [x] T007 [US1] A1 aplicada: sintoma isolado sem dor no peito vira amarelo, igual ao `triagem-motor` (#3)
 
 ## Fase 3: Teste de privacidade e avisos (Histórias 2 e 3)
 
 - [ ] T008 [US3] Teste em `test/api.test.ts`: corpo com `nome` e `cpf` não devolve esses campos (#4)
 - [ ] T009 [US2] Teste: toda rota e todo erro (400, 405, 413, 415) trazem `modoTeste` e avisos (#4)
-- [ ] T010 [US1] Rodar CT01 a CT17 pela API local com curl e anotar no checklist LGPD (#4)
+- [ ] T010 [US1] Rodar CT01 a CT18 pela API local com curl e anotar no checklist LGPD (#4)
 
 ## Fase 4: Publicação
 

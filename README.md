@@ -125,7 +125,7 @@ O PDF da Fase 2 é a fonte de verdade. Onde ele é ambíguo, a leitura mais lite
 Ordem de análise: vermelho, amarelo, verde.
 
 - **Vermelho**: dor no peito atual com falta de ar, suor frio ou desmaio; dor intensa no peito; dor persistente por 15 minutos ou mais.
-- **Amarelo**: dor atual sem critério vermelho; episódio de dor que já cessou; tontura ou palpitações; não sabe se desmaiou; qualquer resposta faltando.
+- **Amarelo**: dor atual sem critério vermelho; episódio de dor que já cessou; tontura ou palpitações; não sabe se desmaiou; falta de ar, suor frio ou desmaio sem dor no peito; qualquer resposta faltando.
 - **Verde**: nenhum dos anteriores.
 - Hipertensão e diabetes são fatores de risco e não mudam o nível sozinhas.
 - Menores de 18 anos: triagem encerrada, sem nível.

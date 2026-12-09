@@ -61,7 +61,7 @@ Como responsável pela LGPD, quero que a API não grave nem registre as resposta
 | CT15 | vermelho com campo faltando | vermelho | Regra 3.5.5 |
 | CT16 | nenhum sintoma + hipertensão e diabetes "sim" | verde, `fatoresDeRisco` com os dois | Seção 3.6 |
 | CT17 | todas as respostas "não sei" onde houver essa opção | amarelo | Seção 3.6 |
-| CT18 | desmaio, falta de ar ou suor frio "sim" sem dor no peito | verde no código atual (ver A1 da análise) | Tabela 3.4 não prevê |
+| CT18 | desmaio, falta de ar ou suor frio "sim" sem dor no peito | amarelo | Linha Verde da tabela 3.4 (decisão da equipe, A1) |
 
 ### Casos de borda
 
@@ -91,7 +91,7 @@ Como responsável pela LGPD, quero que a API não grave nem registre as resposta
 
 ## Critérios de sucesso
 
-- **SC-001**: 100% dos casos CT01 a CT17 com o nível esperado em `npm test`. (Escopo 3.4, Classificação)
+- **SC-001**: 100% dos casos CT01 a CT18 com o nível esperado em `npm test`. (Escopo 3.4, Classificação)
 - **SC-002**: 100% das respostas com `modoTeste: true` e avisos. (Escopo 3.4, Transparência)
 - **SC-003**: Nenhum conteúdo de resposta nos logs da Vercel durante o teste da issue #4. (Escopo 3.4, Privacidade)
 - **SC-004**: Regras e casos iguais aos do `triagem-motor` antes de cada entrega (issue #3).
@@ -111,4 +111,4 @@ Banco de dados, autenticação, histórico, uso com pessoas reais, qualquer crit
 - P: Início repentino e irradiação mudam o nível? → R: Não. São coletados, mas a tabela 3.4 não os usa como critério isolado.
 - P: Precisa de autenticação? → R: Não. Não há dado real nem armazenamento; a proteção é não guardar nada e o aviso em toda resposta.
 - P: Onde fica o contrato? → R: Tipos em `src/matriz.ts` e `src/http.ts`; documentação no README. O front copia os tipos em `src/tipos.ts`.
-- P: Sintoma isolado (falta de ar, suor frio ou desmaio) sem dor no peito? → R: Não definido na Fase 2. Fica como está até a decisão da equipe, ver A1 em `analise.md`.
+- P: Sintoma isolado (falta de ar, suor frio ou desmaio) sem dor no peito? → R: Amarelo. A linha Verde exige ausência dos demais sintomas; decisão da equipe em 09/12/2026 (A1 em `analise.md`).
