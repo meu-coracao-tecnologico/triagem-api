@@ -21,14 +21,14 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 
 - [ ] T008 [US3] Teste em `test/api.test.ts`: corpo com `nome` e `cpf` não devolve esses campos (#4)
 - [ ] T009 [US2] Teste: toda rota e todo erro (400, 405, 413, 415) trazem `modoTeste` e avisos (#4)
-- [ ] T010 [US1] Rodar CT01 a CT18 pela API local com curl e anotar no checklist LGPD (#4)
+- [x] T010 [US1] Rodar CT01 a CT18 pela API (feito na produção em 09/12) com curl e anotar no checklist LGPD (#4)
 - [x] T015 [US3] Teste automatizado em `test/privacidade.test.ts`: o código de `api/` e `src/` não usa console, arquivo, storage nem rede, e uma requisição real não chega ao console nem à rede (#4)
 
 ## Fase 4: Publicação
 
 - [ ] T011 Publicar na Vercel (preset Other) e anotar o endereço na issue (#2)
 - [ ] T012 Definir `CORS_ORIGEM` com o endereço do front publicado (#2)
-- [ ] T013 Conferir nos logs da Vercel que o conteúdo das respostas não aparece (#4)
+- [x] T013 Conferir nos logs da Vercel que o conteúdo das respostas não aparece (#4)
 - [ ] T014 Tag e release `v1.0.0` (#5)
 
 ## Dependências
