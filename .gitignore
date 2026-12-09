@@ -2,6 +2,3 @@ node_modules/
 .vercel/
 .env*
 .DS_Store
-
-# Arquivo local de ferramenta de IA (não versionar)
-CLAUDE.md
