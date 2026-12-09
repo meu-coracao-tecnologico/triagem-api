@@ -12,7 +12,7 @@
 import {
   classificar, CAMPOS, MATRIZ_VERSAO, MATRIZ_VALIDADA, AVISO, AVISO_NAO_VALIDADA,
   type Respostas, type Resultado,
-} from './matriz';
+} from './matriz.js';
 
 export const AVISO_TESTE =
   'Ambiente de teste acadêmico. Não use este resultado para diagnóstico, triagem real ou qualquer decisão de saúde.';

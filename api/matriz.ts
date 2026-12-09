@@ -1,5 +1,5 @@
 // Função da Vercel: /api/matriz
-import { rotaMatriz } from '../src/http';
+import { rotaMatriz } from '../src/http.js';
 
 export default {
   fetch: rotaMatriz,
