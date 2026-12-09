@@ -1,0 +1,25 @@
+name: Smoke
+
+# Depois de cada deploy de produção na Vercel (commit na main) ou à mão, pela aba Actions.
+on:
+  status:
+  workflow_dispatch:
+
+jobs:
+  producao:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' && github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    env:
+      URL: https://triagem-api.vercel.app
+    steps:
+      - name: GET /api/saude responde ok em modo de teste
+        run: |
+          curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "$URL/api/saude" \
+            | jq -e '.ok == true and .modoTeste == true'
+      - name: GET /api/matriz traz os três avisos
+        run: |
+          curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "$URL/api/matriz" \
+            | jq -e '.modoTeste == true and .matrizValidada == false and (.avisos | length) == 3'

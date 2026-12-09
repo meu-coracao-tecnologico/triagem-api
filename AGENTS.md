@@ -13,6 +13,7 @@ npm test                              # todos
 npx vitest run test/matriz.test.ts    # um arquivo
 npm run dev                           # http://localhost:3000/api/saude
 ```
+O CI (`testes.yml`) roda a cada push na `main` e em todo PR. Depois de cada deploy de produção na Vercel, o `smoke.yml` confere https://triagem-api.vercel.app/api/saude e /api/matriz; também dá para rodar à mão na aba Actions.
 
 ## Armadilhas
 
