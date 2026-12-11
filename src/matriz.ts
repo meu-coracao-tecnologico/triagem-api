@@ -61,15 +61,31 @@ export interface Resultado {
 }
 
 export const CAMPOS: (keyof Respostas)[] = [
-  'idade', 'sexo', 'dorNoPeito', 'dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino',
-  'irradiacao', 'localIrradiacao', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes',
-  'desmaio', 'hipertensao', 'diabetes',
+  'idade',
+  'sexo',
+  'dorNoPeito',
+  'dorAtual',
+  'tempoDor',
+  'intensidade',
+  'inicioRepentino',
+  'irradiacao',
+  'localIrradiacao',
+  'faltaDeAr',
+  'suorFrio',
+  'tontura',
+  'palpitacoes',
+  'desmaio',
+  'hipertensao',
+  'diabetes',
 ];
 
 export const ORIENTACOES: Readonly<Record<Nivel, string>> = Object.freeze({
-  vermelho: 'Procure atendimento de emergência imediatamente. Em situação de emergência, acione o SAMU pelo 192.',
-  amarelo: 'Procure avaliação de um profissional de saúde. Não adie o atendimento se os sintomas piorarem.',
-  verde: 'Mantenha hábitos saudáveis e acompanhamento periódico de saúde. Este resultado não significa ausência de doença.',
+  vermelho:
+    'Procure atendimento de emergência imediatamente. Em situação de emergência, acione o SAMU pelo 192.',
+  amarelo:
+    'Procure avaliação de um profissional de saúde. Não adie o atendimento se os sintomas piorarem.',
+  verde:
+    'Mantenha hábitos saudáveis e acompanhamento periódico de saúde. Este resultado não significa ausência de doença.',
 });
 
 const SIM_NAO: readonly string[] = ['sim', 'nao'];
@@ -180,8 +196,10 @@ function criteriosVermelho(r: Respostas): string[] {
 
 function criteriosAmarelo(r: Respostas, pendentes: string[]): string[] {
   const c: string[] = [];
-  if (r.dorNoPeito === 'sim' && r.dorAtual === 'sim') c.push('dor no peito atual sem critérios de alerta vermelho');
-  if (r.dorNoPeito === 'sim' && r.dorAtual === 'nao') c.push('episódio recente de dor no peito que já cessou');
+  if (r.dorNoPeito === 'sim' && r.dorAtual === 'sim')
+    c.push('dor no peito atual sem critérios de alerta vermelho');
+  if (r.dorNoPeito === 'sim' && r.dorAtual === 'nao')
+    c.push('episódio recente de dor no peito que já cessou');
   if (r.tontura === 'sim') c.push('tontura');
   if (r.palpitacoes === 'sim') c.push('palpitações');
   if (r.desmaio === 'naosabe') c.push('não sabe se houve desmaio ou perda de consciência');
@@ -206,5 +224,13 @@ function resultado(
   fatoresDeRisco: string[],
   pendentes: string[],
 ): Resultado {
-  return { ...base, elegivel: true, nivel, criterios, fatoresDeRisco, pendentes, orientacao: ORIENTACOES[nivel] };
+  return {
+    ...base,
+    elegivel: true,
+    nivel,
+    criterios,
+    fatoresDeRisco,
+    pendentes,
+    orientacao: ORIENTACOES[nivel],
+  };
 }

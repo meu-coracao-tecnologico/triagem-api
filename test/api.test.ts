@@ -48,11 +48,18 @@ test('POST /api/triagem devolve verde para caso sem sintomas', async () => {
 });
 
 test('POST /api/triagem devolve vermelho para dor atual com falta de ar', async () => {
-  const j = await (await enviar({
-    ...semSintomas(),
-    dorNoPeito: 'sim', dorAtual: 'sim', tempoDor: 'menos15', intensidade: 'leve',
-    inicioRepentino: 'nao', irradiacao: 'nao', faltaDeAr: 'sim',
-  })).json();
+  const j = await (
+    await enviar({
+      ...semSintomas(),
+      dorNoPeito: 'sim',
+      dorAtual: 'sim',
+      tempoDor: 'menos15',
+      intensidade: 'leve',
+      inicioRepentino: 'nao',
+      irradiacao: 'nao',
+      faltaDeAr: 'sim',
+    })
+  ).json();
   expect(j.nivel).toBe('vermelho');
 });
 

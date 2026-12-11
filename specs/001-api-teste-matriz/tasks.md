@@ -23,6 +23,7 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 - [ ] T009 [US2] Teste: toda rota e todo erro (400, 405, 413, 415) trazem `modoTeste` e avisos (#4)
 - [x] T010 [US1] Rodar CT01 a CT18 pela API (feito na produção em 09/12) com curl e anotar no checklist LGPD (#4)
 - [x] T015 [US3] Teste automatizado em `test/privacidade.test.ts`: o código de `api/` e `src/` não usa console, arquivo, storage nem rede, e uma requisição real não chega ao console nem à rede (#4)
+- [x] T016 Prettier e oxlint no CI, com os comandos no AGENTS.md (#11)
 
 ## Fase 4: Publicação
 
