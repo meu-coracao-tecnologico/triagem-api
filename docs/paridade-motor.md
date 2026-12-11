@@ -7,4 +7,8 @@ Referências: triagem-api #3 e triagem-motor #2, #3 e #5.
 - Avisos RNF03 espelhados com a alteração da issue #5 do motor.
 - Campos, tipos e respostas HTTP não foram alterados.
 
-Verificação local alternativa: execução dos testes de matriz após remoção de tipos pelo Node.js e comparação direta dos resultados dos dois motores. A validação normal (`npm ci`, `npm run typecheck`, `npm test`) ainda precisa passar no CI: as dependências não puderam ser instaladas neste ambiente. Não publicar release antes disso.
+Verificação local alternativa: 55 testes de matriz executados após remoção de tipos pelo Node.js; 92.161 entradas com resultados idênticos nos dois motores, incluindo avisos.
+
+GitHub Actions aprovado em 10/12/2026: `npm ci`, `npm run typecheck` e `npm test`. Evidência: [execução 48690185954](https://github.com/meu-coracao-tecnologico/triagem-api/actions/runs/48690185954).
+
+Integrar os PRs correspondentes dos dois repositórios antes da release. Nenhuma regra clínica foi modificada.
