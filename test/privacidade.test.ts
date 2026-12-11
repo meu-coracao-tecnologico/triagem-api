@@ -10,7 +10,9 @@ const PASTAS_PUBLICADAS = ['api', 'src'];
 const RAIZ = join(import.meta.dirname, '..');
 
 const arquivos = PASTAS_PUBLICADAS.flatMap((pasta) =>
-  readdirSync(join(RAIZ, pasta)).filter((f) => f.endsWith('.ts')).map((f) => join(pasta, f)),
+  readdirSync(join(RAIZ, pasta))
+    .filter((f) => f.endsWith('.ts'))
+    .map((f) => join(pasta, f)),
 );
 
 // Comentários podem citar o que é proibido ("não adicione console.log"); só o código conta.
@@ -21,15 +23,23 @@ const PROIBIDOS: [string, RegExp][] = [
   ['console (log no servidor)', /\bconsole\s*[.[]/],
   ['process.stdout / process.stderr', /\bprocess\s*\.\s*(stdout|stderr)\b/],
   ['fetch (rede)', /\bfetch\s*\(/],
-  ['XMLHttpRequest / WebSocket / sendBeacon (rede)', /\b(XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/],
-  ['localStorage / sessionStorage / indexedDB', /\b(localStorage|sessionStorage|indexedDB|caches)\b/],
+  [
+    'XMLHttpRequest / WebSocket / sendBeacon (rede)',
+    /\b(XMLHttpRequest|WebSocket|EventSource|sendBeacon)\b/,
+  ],
+  [
+    'localStorage / sessionStorage / indexedDB',
+    /\b(localStorage|sessionStorage|indexedDB|caches)\b/,
+  ],
   ['cookie', /cookie/i],
   ['gravação em arquivo', /\b(writeFile|appendFile|createWriteStream|writeSync|mkdir)\w*\b/],
   ['require / import dinâmico', /\b(require|import)\s*\(/],
 ];
 
 test('privacidade: api/ e src/ existem e têm código para conferir', () => {
-  expect(arquivos).toEqual(expect.arrayContaining(['api/triagem.ts', 'src/http.ts', 'src/matriz.ts']));
+  expect(arquivos).toEqual(
+    expect.arrayContaining(['api/triagem.ts', 'src/http.ts', 'src/matriz.ts']),
+  );
 });
 
 test.each(arquivos)('privacidade: %s só importa arquivos do próprio projeto', (arquivo) => {
@@ -49,18 +59,33 @@ afterEach(() => vi.restoreAllMocks());
 
 test('privacidade: requisições, inclusive com erro, não chegam ao console nem à rede', async () => {
   const MARCADOR = 'MARCADOR-PRIVACIDADE-4f9c';
-  const espioes = (['log', 'info', 'warn', 'error', 'debug', 'trace', 'dir', 'table'] as const)
-    .map((metodo) => vi.spyOn(console, metodo).mockImplementation(() => {}));
+  const espioes = (['log', 'info', 'warn', 'error', 'debug', 'trace', 'dir', 'table'] as const).map(
+    (metodo) => vi.spyOn(console, metodo).mockImplementation(() => {}),
+  );
   const rede = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('rede proibida'));
 
   const post = (corpo: string, tipo = 'application/json') =>
-    rotaTriagem(new Request('http://localhost/api/triagem', {
-      method: 'POST', headers: { 'Content-Type': tipo }, body: corpo,
-    }));
+    rotaTriagem(
+      new Request('http://localhost/api/triagem', {
+        method: 'POST',
+        headers: { 'Content-Type': tipo },
+        body: corpo,
+      }),
+    );
   const valido = JSON.stringify({
-    idade: 40, sexo: 'feminino', dorNoPeito: 'nao', faltaDeAr: 'nao', suorFrio: 'nao', tontura: 'nao',
-    palpitacoes: 'nao', desmaio: 'nao', hipertensao: 'nao', diabetes: 'nao',
-    nome: MARCADOR, cpf: MARCADOR, localIrradiacao: MARCADOR,
+    idade: 40,
+    sexo: 'feminino',
+    dorNoPeito: 'nao',
+    faltaDeAr: 'nao',
+    suorFrio: 'nao',
+    tontura: 'nao',
+    palpitacoes: 'nao',
+    desmaio: 'nao',
+    hipertensao: 'nao',
+    diabetes: 'nao',
+    nome: MARCADOR,
+    cpf: MARCADOR,
+    localIrradiacao: MARCADOR,
   });
 
   const respostas = await Promise.all([

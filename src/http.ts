@@ -10,8 +10,14 @@
  */
 
 import {
-  classificar, CAMPOS, MATRIZ_VERSAO, MATRIZ_VALIDADA, AVISO, AVISO_NAO_VALIDADA,
-  type Respostas, type Resultado,
+  classificar,
+  CAMPOS,
+  MATRIZ_VERSAO,
+  MATRIZ_VALIDADA,
+  AVISO,
+  AVISO_NAO_VALIDADA,
+  type Respostas,
+  type Resultado,
 } from './matriz.js';
 
 export const AVISO_TESTE =
@@ -104,7 +110,11 @@ export async function rotaTriagem(req: Request): Promise<Response> {
     if (campo in recebido) entrada[campo] = (recebido as Record<string, unknown>)[campo];
   }
   const resultado = classificar(entrada as Respostas);
-  const corpo: RespostaTriagem = { ...resultado, modoTeste: true, avisos: [AVISO_TESTE, ...resultado.avisos] };
+  const corpo: RespostaTriagem = {
+    ...resultado,
+    modoTeste: true,
+    avisos: [AVISO_TESTE, ...resultado.avisos],
+  };
   return json(200, corpo);
 }
 

@@ -23,13 +23,17 @@ createServer(async (req, res) => {
         new Request(url, {
           method: req.method,
           headers: req.headers as HeadersInit,
-          body: req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS'
-            ? undefined
-            : (Readable.toWeb(req) as ReadableStream),
+          body:
+            req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS'
+              ? undefined
+              : (Readable.toWeb(req) as ReadableStream),
           duplex: 'half',
         } as RequestInit),
       )
-    : Response.json({ erro: 'Rota não encontrada. Use /api/saude, /api/matriz ou /api/triagem.' }, { status: 404 });
+    : Response.json(
+        { erro: 'Rota não encontrada. Use /api/saude, /api/matriz ou /api/triagem.' },
+        { status: 404 },
+      );
 
   res.writeHead(resposta.status, Object.fromEntries(resposta.headers));
   res.end(Buffer.from(await resposta.arrayBuffer()));
