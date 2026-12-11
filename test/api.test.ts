@@ -123,6 +123,18 @@ test('respostas não ficam em cache e CORS segue CORS_ORIGEM', async () => {
   delete process.env.CORS_ORIGEM;
 });
 
+test('CORS_ORIGEM com vários endereços devolve a origem do pedido só se ela estiver na lista', () => {
+  process.env.CORS_ORIGEM = 'https://a.vercel.app, https://b.vercel.app';
+  const origem = (o: string) =>
+    rotaSaude(new Request(`${URL_BASE}/saude`, { headers: { Origin: o } })).headers.get(
+      'access-control-allow-origin',
+    );
+  expect(origem('https://b.vercel.app')).toBe('https://b.vercel.app');
+  expect(origem('https://a.vercel.app')).toBe('https://a.vercel.app');
+  expect(origem('https://intruso.vercel.app')).toBe('https://a.vercel.app');
+  delete process.env.CORS_ORIGEM;
+});
+
 test('preflight OPTIONS: 204', async () => {
   const r = await rotaTriagem(new Request(`${URL_BASE}/triagem`, { method: 'OPTIONS' }));
   expect(r.status).toBe(204);

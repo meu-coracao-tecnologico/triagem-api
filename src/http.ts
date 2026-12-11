@@ -36,13 +36,20 @@ export interface RespostaErro {
   avisos: string[];
 }
 
-function origemPermitida(): string {
-  return process.env.CORS_ORIGEM || '*';
+/**
+ * CORS_ORIGEM aceita um endereço ou vários separados por vírgula. Com vários, devolve a origem
+ * do pedido quando ela está na lista; senão, o primeiro da lista (o navegador bloqueia).
+ */
+function origemPermitida(req: Request): string {
+  const lista = (process.env.CORS_ORIGEM || '*').split(',').map((o) => o.trim());
+  const origem = req.headers.get('origin');
+  return origem && lista.includes(origem) ? origem : lista[0];
 }
 
-function cabecalhos(): Record<string, string> {
+function cabecalhos(req: Request): Record<string, string> {
   return {
-    'Access-Control-Allow-Origin': origemPermitida(),
+    'Access-Control-Allow-Origin': origemPermitida(req),
+    Vary: 'Origin',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Cache-Control': 'no-store',
@@ -50,32 +57,32 @@ function cabecalhos(): Record<string, string> {
   };
 }
 
-function json(status: number, corpo: unknown): Response {
+function json(req: Request, status: number, corpo: unknown): Response {
   return new Response(JSON.stringify(corpo), {
     status,
-    headers: { ...cabecalhos(), 'Content-Type': 'application/json; charset=utf-8' },
+    headers: { ...cabecalhos(req), 'Content-Type': 'application/json; charset=utf-8' },
   });
 }
 
-function erro(status: number, mensagem: string): Response {
+function erro(req: Request, status: number, mensagem: string): Response {
   const corpo: RespostaErro = { erro: mensagem, modoTeste: true, avisos: [AVISO_TESTE] };
-  return json(status, corpo);
+  return json(req, status, corpo);
 }
 
-function preflight(): Response {
-  return new Response(null, { status: 204, headers: cabecalhos() });
+function preflight(req: Request): Response {
+  return new Response(null, { status: 204, headers: cabecalhos(req) });
 }
 
 export function rotaSaude(req: Request): Response {
-  if (req.method === 'OPTIONS') return preflight();
-  if (req.method !== 'GET') return erro(405, 'Use GET nesta rota.');
-  return json(200, { ok: true, modoTeste: true });
+  if (req.method === 'OPTIONS') return preflight(req);
+  if (req.method !== 'GET') return erro(req, 405, 'Use GET nesta rota.');
+  return json(req, 200, { ok: true, modoTeste: true });
 }
 
 export function rotaMatriz(req: Request): Response {
-  if (req.method === 'OPTIONS') return preflight();
-  if (req.method !== 'GET') return erro(405, 'Use GET nesta rota.');
-  return json(200, {
+  if (req.method === 'OPTIONS') return preflight(req);
+  if (req.method !== 'GET') return erro(req, 405, 'Use GET nesta rota.');
+  return json(req, 200, {
     matrizVersao: MATRIZ_VERSAO,
     matrizValidada: MATRIZ_VALIDADA,
     modoTeste: true,
@@ -85,23 +92,23 @@ export function rotaMatriz(req: Request): Response {
 }
 
 export async function rotaTriagem(req: Request): Promise<Response> {
-  if (req.method === 'OPTIONS') return preflight();
-  if (req.method !== 'POST') return erro(405, 'Use POST nesta rota.');
+  if (req.method === 'OPTIONS') return preflight(req);
+  if (req.method !== 'POST') return erro(req, 405, 'Use POST nesta rota.');
   if (!(req.headers.get('content-type') || '').startsWith('application/json')) {
-    return erro(415, 'Envie as respostas em JSON, com Content-Type: application/json.');
+    return erro(req, 415, 'Envie as respostas em JSON, com Content-Type: application/json.');
   }
 
   const texto = await lerCorpo(req);
-  if (texto === null) return erro(413, 'Corpo da requisição maior que o permitido (16 KB).');
+  if (texto === null) return erro(req, 413, 'Corpo da requisição maior que o permitido (16 KB).');
 
   let recebido: unknown;
   try {
     recebido = JSON.parse(texto);
   } catch {
-    return erro(400, 'O corpo não é um JSON válido.');
+    return erro(req, 400, 'O corpo não é um JSON válido.');
   }
   if (recebido === null || typeof recebido !== 'object' || Array.isArray(recebido)) {
-    return erro(400, 'O corpo precisa ser um objeto JSON com as respostas da triagem.');
+    return erro(req, 400, 'O corpo precisa ser um objeto JSON com as respostas da triagem.');
   }
 
   // Só os campos conhecidos chegam ao motor; o resto é ignorado.
@@ -115,7 +122,7 @@ export async function rotaTriagem(req: Request): Promise<Response> {
     modoTeste: true,
     avisos: [AVISO_TESTE, ...resultado.avisos],
   };
-  return json(200, corpo);
+  return json(req, 200, corpo);
 }
 
 /** Lê o corpo como texto, parando em LIMITE_CORPO. Devolve null se passar do limite. */
