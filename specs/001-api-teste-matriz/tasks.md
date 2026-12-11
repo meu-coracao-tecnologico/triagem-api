@@ -13,8 +13,8 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 
 ## Fase 2: Regras iguais às do motor (História 1)
 
-- [ ] T005 [P] [US1] Conferir `criteriosVermelho` e `criteriosAmarelo` com `src/matriz.js` do `triagem-motor` (#3)
-- [ ] T006 [P] [US1] Garantir um teste por caso CT01 a CT18 em `test/matriz.test.ts`, com o ID do caso no nome (#3)
+- [x] T005 [P] [US1] Conferir `criteriosVermelho` e `criteriosAmarelo` com `src/matriz.js` do `triagem-motor` (#3)
+- [x] T006 [P] [US1] Garantir um teste por caso CT01 a CT18 em `test/matriz.test.ts`, com o ID do caso no nome (#3)
 - [x] T007 [US1] A1 aplicada: sintoma isolado sem dor no peito vira amarelo, igual ao `triagem-motor` (#3)
 
 ## Fase 3: Teste de privacidade e avisos (Histórias 2 e 3)
