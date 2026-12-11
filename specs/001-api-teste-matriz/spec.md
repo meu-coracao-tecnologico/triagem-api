@@ -66,7 +66,7 @@ Como responsável pela LGPD, quero que a API não grave nem registre as resposta
 ### Casos de borda
 
 - Corpo maior que 16 KB: 413. Corpo que não é objeto JSON: 400. `Content-Type` diferente de JSON: 415.
-- `OPTIONS` responde 204 com CORS (origem em `CORS_ORIGEM`, padrão `*`).
+- `OPTIONS` responde 204 com CORS (origens em `CORS_ORIGEM`, separadas por vírgula, padrão `*`).
 - `localIrradiacao` é opcional e não muda o nível.
 
 ## Requisitos

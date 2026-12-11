@@ -41,7 +41,7 @@ Variáveis de ambiente opcionais:
 | Variável | Padrão | Para quê |
 |---|---|---|
 | `PORT` | `3000` | Porta do `npm run dev` |
-| `CORS_ORIGEM` | `*` | Endereço do front autorizado a chamar a API (ex.: `https://triagem-front-api.vercel.app`) |
+| `CORS_ORIGEM` | `*` | Endereços do front autorizados a chamar a API, separados por vírgula (ex.: `https://meu-coracao-tecnologico.vercel.app,https://triagem-front-api.vercel.app`) |
 
 ## Deploy na Vercel
 
