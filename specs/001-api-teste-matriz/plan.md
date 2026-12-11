@@ -22,7 +22,7 @@ Três funções da Vercel em TypeScript que validam a entrada, chamam `classific
 |---|---|
 | I. Fase 2 é a fonte | Regras só da tabela 3.4 e da seção 3.6; comentários no código citam a linha |
 | II. Não é diagnóstico | `avisos` em toda resposta, inclusive erro |
-| III. Cenários manuais | A API não é chamada na demonstração (`VITE_MODO_TESTE=false` no front) |
+| III. Resultado automático só como teste | O link oficial chama a API em modo teste desde 11/12/2026; toda resposta leva `modoTeste: true` e os `avisos` |
 | IV. Nada é guardado | Sem banco, sem arquivo, sem log do corpo; campos extras descartados |
 | V. Simples | Três rotas, zero dependência de produção |
 | VI. Teste antes | Casos CT01 a CT18 automatizados |

@@ -12,9 +12,9 @@ Regras, fluxo e textos clínicos vêm do PDF da Fase 2 v2.0 e do escopo v3.0. On
 
 Toda tela de resultado e toda saída da Matriz v1 avisa que o sistema não emite diagnóstico, que a matriz não tem validação de profissional de saúde e que serve só como meio de teste. Em emergência, 192 (SAMU).
 
-### III. Participante vê só cenários manuais
+### III. Resultado automático só como teste, sempre com os avisos
 
-Na demonstração, o resultado é um cenário escolhido manualmente (verde, amarelo ou vermelho), sem relação com as respostas. A classificação automática pela Matriz v1 existe só nos testes da equipe, com respostas fictícias.
+Desde 11/12/2026 (PM-03 do `triagem-front-api`), o link oficial chama esta API em modo teste e mostra o nível ao participante. Toda resposta segue com `modoTeste: true` e todos os `avisos`; o resultado nunca é apresentado como diagnóstico.
 
 ### IV. Nada é guardado (RNF02, LGPD)
 
