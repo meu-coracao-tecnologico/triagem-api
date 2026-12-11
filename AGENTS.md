@@ -9,11 +9,14 @@ API de teste (funções da Vercel em TypeScript) que aplica a Matriz de Decisão
 ```bash
 npm ci
 npm run typecheck
+npm run lint                          # oxlint; aviso também reprova
+npm run format                        # formata com Prettier (aspas simples, 100 colunas; .md fica de fora)
+npm run format:check                  # só confere a formatação
 npm test                              # todos
 npx vitest run test/matriz.test.ts    # um arquivo
 npm run dev                           # http://localhost:3000/api/saude
 ```
-O CI (`testes.yml`) roda a cada push na `main` e em todo PR. Depois de cada deploy de produção na Vercel, o `smoke.yml` confere https://triagem-api.vercel.app/api/saude e /api/matriz; também dá para rodar à mão na aba Actions.
+O CI (`testes.yml`) confere formatação, lint, tipos e testes a cada push na `main` e em todo PR. Depois de cada deploy de produção na Vercel, o `smoke.yml` confere https://triagem-api.vercel.app/api/saude e /api/matriz; também dá para rodar à mão na aba Actions.
 
 ## Armadilhas
 
