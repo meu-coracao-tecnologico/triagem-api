@@ -151,7 +151,7 @@ test('leitura literal: início repentino e irradiação são coletados sem mudar
     const base = { ...dorLeveAtual(), dorAtual };
     const esperado = classificar(base);
     for (const inicioRepentino of ['sim', 'nao', 'naosabe'] as const) {
-      for (const irradiacao of ['sim', 'nao']) {
+      for (const irradiacao of ['sim', 'nao'] as const) {
         const obtido = classificar({ ...base, inicioRepentino, irradiacao, localIrradiacao: 'braço fictício' });
         assert.deepEqual(obtido, esperado);
       }
