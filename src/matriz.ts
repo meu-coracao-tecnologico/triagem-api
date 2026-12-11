@@ -5,7 +5,8 @@
  * ATENÇÃO: a Matriz v1 é uma proposta acadêmica e NÃO tem validação de
  * profissional de saúde (a Enfermagem não participa mais do projeto). O
  * resultado é só um meio de teste: não é diagnóstico e não substitui
- * avaliação médica. Em emergência, ligue 192 (SAMU).
+ * avaliação médica. Não usar com pessoas reais, apenas respostas fictícias.
+ * Em emergência, ligue 192 (SAMU).
  *
  * Mesmas regras de src/matriz.js do repositório triagem-motor.
  * Qualquer mudança de regra deve ser feita nos dois repositórios.
@@ -21,7 +22,7 @@ export const AVISO =
   'Em caso de emergência, ligue 192 (SAMU).';
 
 export const AVISO_NAO_VALIDADA =
-  'Classificação experimental: os critérios da Matriz de Decisão v1 são uma proposta acadêmica, sem validação de profissional de saúde.';
+  'Classificação experimental: os critérios da Matriz de Decisão v1 são uma proposta acadêmica, sem validação de profissional de saúde. A matriz serve apenas como meio de teste da equipe, com respostas fictícias. Não deve ser usada com pessoas reais.';
 
 export type SimNao = 'sim' | 'nao';
 export type SimNaoNaoSabe = 'sim' | 'nao' | 'naosabe';
