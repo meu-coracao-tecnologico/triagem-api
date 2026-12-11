@@ -5,14 +5,14 @@ API de teste da triagem do projeto *Meu Coração é Tecnológico* (FAMETRO, Uni
 > **Somente para teste. Não use para diagnóstico.**
 > A equipe de Enfermagem não participa mais do projeto, então a Matriz v1 não tem validação de profissional de saúde. Esta API existe só para a equipe validar o próprio trabalho (fluxo, regras e telas). Nenhum resultado dela é diagnóstico, triagem real ou orientação de saúde. Toda resposta traz esse aviso em `avisos`, e o front deve mostrar todos.
 >
-> Use **apenas respostas fictícias**. Na demonstração com participantes, o app mostra só os cenários escolhidos manualmente (escopo v3.0 e fluxograma da Fase 2); a API não classifica pessoas reais.
+> Use **apenas respostas fictícias**. Desde 11/12/2026, o link oficial do front (https://meu-coracao-tecnologico.vercel.app) chama esta API em modo teste e mostra o nível devolvido, sempre com todos os avisos.
 
 Esta é a versão **com back-end**, mantida em paralelo à versão só no navegador (`triagem-motor` + `triagem-front-`), que continua como plano B.
 
 | Versão | Repositórios | Onde roda a classificação |
 |---|---|---|
 | Só navegador (plano B) | `triagem-motor`, `triagem-front-` | Nenhuma: cenários escolhidos manualmente |
-| Com back-end (teste) | `triagem-api`, `triagem-front-api` | Cenários manuais para participantes; esta API só nos testes da equipe |
+| Com back-end (teste) | `triagem-api`, `triagem-front-api` | Link oficial em modo teste: o nível vem desta API, com os avisos |
 
 Stack: **TypeScript**, funções da **Vercel** (pasta `api/`), testes com **Vitest**. Sem banco de dados.
 

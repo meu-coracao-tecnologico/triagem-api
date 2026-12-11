@@ -23,7 +23,7 @@ O CI (`testes.yml`) confere formatação, lint, tipos e testes a cada push na `m
 - **Fonte de verdade**: PDF da Fase 2 v2.0 e escopo v3.0, resumidos em `.specify/memory/constitution.md` e `specs/`. Não crie nem "melhore" regra clínica; lacuna vira pergunta na issue, não código.
 - **Aviso em todo resultado**: nunca remova nem encurte os avisos de não diagnóstico, de 192 (SAMU) e de matriz sem validação.
 - **Nada é guardado**: sem banco, `localStorage`, `sessionStorage`, cookies, URL ou `console.log` com respostas.
-- **Participante vê só cenários manuais**: a Matriz v1 classifica apenas respostas fictícias nos testes da equipe.
+- **Resultado automático só como teste**: desde 11/12/2026 o link oficial chama esta API e mostra o nível em modo teste (PM-03); toda resposta leva `modoTeste: true` e todos os `avisos`.
 - **Regras espelhadas**: `src/matriz.ts` tem as mesmas regras de `src/matriz.js` do `triagem-motor`. Mudou aqui, muda lá no mesmo dia.
 - **Contrato espelhado**: o front copia os tipos em `src/tipos.ts` do `triagem-front-api`. Campo novo ou renomeado muda os três repositórios.
 - **Toda resposta HTTP**, inclusive de erro, leva `modoTeste: true` e `avisos`.

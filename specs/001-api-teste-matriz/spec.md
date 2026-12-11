@@ -104,7 +104,7 @@ Banco de dados, autenticação, histórico, uso com pessoas reais, qualquer crit
 
 ### Sessão 2026-12-09
 
-- P: A API classifica participantes na demonstração? → R: Não. Participantes veem cenários escolhidos manualmente; a API só recebe respostas fictícias nos testes da equipe (Fase 2, 1.4 e 2.2 etapa 05).
+- P: A API classifica participantes na demonstração? → R: Em 09/12, não. Em 11/12/2026 a equipe mudou (PM-03 do `triagem-front-api`): o link oficial chama a API em modo teste e mostra o nível, com todos os `avisos`.
 - P: "Dor intensa" e "dor por 15 minutos ou mais" exigem dor atual? → R: Não. A linha Vermelho da tabela 3.4 as lista como itens separados; leitura literal.
 - P: O que fazer com "combinação de sinais importantes"? → R: Não aplicar (seção 3.6).
 - P: Resposta ausente, inválida ou "não sei" em desmaio? → R: Amarelo (seção 3.6 e regra 6).
